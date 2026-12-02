@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="center-state" role="status"><span className="spinner"/><h1>정보를 불러오고 있어요</h1></div>;}

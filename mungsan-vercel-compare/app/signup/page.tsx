@@ -1,0 +1,2 @@
+import {AuthForm} from '@/components/AuthForm';import {AuthLayout} from '@/components/AuthLayout';import {configured} from '@/lib/supabase';import {googleAvailable} from '@/lib/auth-config';
+export default async function Page({searchParams}:{searchParams:Promise<{next?:string;error?:string;changed?:string}>}){const q=await searchParams;return <AuthLayout><AuthForm mode="signup" next={q.next} ready={configured()} google={await googleAvailable()} changed={q.changed==='1'} error={q.error?'인증이 완료되지 않았거나 링크가 만료되었습니다. 다시 시도해 주세요.':''}/></AuthLayout>;}

@@ -1,0 +1,11 @@
+ 'use client';
+import {useState} from 'react';import Link from 'next/link';import {Captcha} from './forms';import {feedbackCategories} from '@/lib/feedback-validation';
+export function FeedbackForm({ready}:{ready:boolean}){const [text,setText]=useState(''),[token,setToken]=useState(''),[attempt,setAttempt]=useState(0),[busy,setBusy]=useState(false),[error,setError]=useState(''),[done,setDone]=useState(false);
+ if(done)return <section className="card" role="status"><h2>의견을 접수했어요</h2><p>운영자 의견함으로 전달했습니다. 보내주신 의견은 서비스 개선에 참고할게요.</p><p className="help">연락처를 수집하지 않아 개별 답변은 제공하지 않습니다.</p><Link className="btn" href="/">산책길 둘러보기</Link></section>;
+ return <form className="form-card" onSubmit={async e=>{e.preventDefault();if(busy)return;const f=new FormData(e.currentTarget);setBusy(true);setError('');try{const res=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category:f.get('category'),body:text,captcha:token,website:f.get('website')})});const data=await res.json();if(!res.ok)throw new Error(data.error?.message||'접수하지 못했습니다. 다시 시도해 주세요.');setDone(true);}catch(err){setError((err as Error).message);}finally{setBusy(false);setToken('');setAttempt(n=>n+1);}}}>
+ <label>어떤 의견인가요?<select name="category" disabled={busy}>{Object.entries(feedbackCategories).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+ <label>의견 내용 <span aria-hidden="true">*</span><textarea required minLength={10} maxLength={2000} rows={7} value={text} disabled={busy} onChange={e=>setText(e.target.value)} placeholder="어떤 화면에서 무엇이 불편했나요? 오류라면 기종과 발생 과정을 알려주시면 도움이 돼요."/></label><p className="help">10~2,000자 · {text.length}/2,000자</p>
+ <div hidden><label>웹사이트<input name="website" tabIndex={-1} autoComplete="off" defaultValue=""/></label></div>
+ <p className="notice">로그인 상태에서는 닉네임, 비회원은 접수 건별 익명 번호가 운영자에게 표시됩니다. 이름·연락처·비밀번호 등 개인정보는 적지 마세요. 장소 정보 수정은 <Link href="/reports">장소 제보</Link>를 이용해 주세요.</p>
+ <Captcha onToken={setToken} attempt={attempt}/>{error&&<p className="form-error" role="alert">{error}</p>}{!ready&&<p role="status">접수 기능을 준비 중입니다.</p>}<button className="btn" disabled={busy||!ready||!token}>{busy?'보내는 중…':'운영자에게 의견 보내기'}</button><p className="help">접수 의견은 서비스 개선을 위해 확인하며 개별 답변은 제공하지 않습니다.</p>
+ </form>;}

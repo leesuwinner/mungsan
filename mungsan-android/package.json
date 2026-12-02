@@ -1,0 +1,7 @@
+{
+  "name": "mungsan-android",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mungsan Android TWA pilot, separate from the web application",
+  "devDependencies": {"@bubblewrap/cli": "1.28.0"}
+}

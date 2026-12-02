@@ -1,0 +1,2 @@
+import Link from 'next/link';import {requireAdmin} from '@/lib/http';import {adminClient} from '@/lib/supabase';
+export async function FeedbackAdminLink(){await requireAdmin();const {count,error}=await adminClient().from('beta_feedback').select('id',{count:'exact',head:true}).eq('status','new');return <Link className="btn secondary" href="/admin/feedback">베타 의견함{!error&&count!==null?` · 새 의견 ${count}건`:''}</Link>;}

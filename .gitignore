@@ -1,0 +1,35 @@
+# Credentials and local configuration
+**/.env*
+!**/.env.example
+**/.secrets/
+*.keystore
+*.jks
+*.p12
+*.pem
+**/local.properties
+**/twa-manifest.json
+
+# Dependencies, caches, build outputs, deployment linkage
+**/node_modules/
+**/.next/
+**/.vercel/
+**/.netlify/
+**/.tools/
+**/.gradle/
+**/build/
+**/artifacts/
+**/supabase/.temp/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Private operating evidence and data exports
+*.dump
+*.backup
+*.apk
+*.aab
+**/.photo-test/
+**/screenshots/
+**/.codex/
+**/.agents/

@@ -1,0 +1,5 @@
+import {revalidateTag} from 'next/cache';
+import {initialPlacesTag} from '@/lib/initial-places';
+import {handle,json,body,sameOrigin,requireAdmin} from '@/lib/http';import {adminClient} from '@/lib/supabase';import {placeSchema,uuid} from '@/lib/validation';import {z} from 'zod';
+export async function POST(req:Request){return handle(async()=>{sameOrigin(req);await requireAdmin();const value=placeSchema.parse(await body(req));const {data,error}=await adminClient().from('places').insert(value).select('id').single();if(error)throw new Error('PLACE_SAVE');revalidateTag(initialPlacesTag,{expire:0});return json(data,201);});}
+export async function PATCH(req:Request){return handle(async()=>{sameOrigin(req);await requireAdmin();const {id,place}=z.object({id:uuid,place:placeSchema}).strict().parse(await body(req));const {data,error}=await adminClient().from('places').update({...place,updated_at:new Date().toISOString()}).eq('id',id).select('id').single();if(error)throw new Error('PLACE_UPDATE');revalidateTag(initialPlacesTag,{expire:0});return json(data);});}

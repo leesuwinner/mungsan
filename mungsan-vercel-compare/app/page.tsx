@@ -1,0 +1,1 @@
+import {initialPlaces} from '@/lib/initial-places';import {MapExplorer} from '@/components/MapExplorer';export const dynamic='force-dynamic';export default async function Home(){const {items,mode,total}=await initialPlaces('walk');return <div className="home"><MapExplorer places={items} mode={mode} total={total}/></div>;}

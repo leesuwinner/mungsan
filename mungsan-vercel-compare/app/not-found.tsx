@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <div className="center-state"><h1>이 산책길을 찾을 수 없어요</h1><p>아직 공개되지 않았거나 존재하지 않는 페이지입니다.</p><Link className="btn" href="/">산책길 찾기로 돌아가기</Link></div>;}

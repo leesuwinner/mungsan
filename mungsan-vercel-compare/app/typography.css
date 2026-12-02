@@ -1,0 +1,29 @@
+/* SIL OFL 1.1; notices shipped alongside the self-hosted font files. */
+@font-face{font-family:'Mungsan Jua';src:url('/fonts/jua.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Mungsan Gowun';src:url('/fonts/gowun-dodum.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+body{font-family:'Mungsan Gowun','Malgun Gothic',sans-serif}
+h1,h2,h3,.brand,.header nav a,.chip,.floating-report,.header .account-trigger.login-link,.list-title h2{font-family:'Mungsan Jua',sans-serif;font-weight:400;letter-spacing:0}
+.header nav a,.header .account-trigger.login-link{font-size:16px}
+.page-intro h1{font-size:36px;letter-spacing:-.3px}
+.page-intro p,.place-row,.search input{font-size:14px}
+.place-row small{font-size:12px}
+.chip{font-size:14px}
+@media(max-width:700px){.page-intro h1{font-size:29px}}
+
+/* Small controls use the open counters of Gowun; Jua remains on large headings. */
+.chip,.floating-report{
+ font-family:'Mungsan Gowun','Malgun Gothic',sans-serif;
+ font-size:15px;
+ font-weight:400;
+ font-synthesis:none;
+ line-height:1.4;
+ letter-spacing:0;
+ white-space:nowrap;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ flex-shrink:0;
+}
+.chip{min-height:40px;padding:8px 16px}
+.map-stage .floating-report{min-height:44px;height:auto;padding:10px 15px}
+h1,h2,h3,.brand,.header nav a{font-synthesis:none}

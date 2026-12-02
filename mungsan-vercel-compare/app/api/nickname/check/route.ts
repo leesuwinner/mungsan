@@ -1,0 +1,2 @@
+import {handle,json,body,sameOrigin,requireUser,rateLimit} from '@/lib/http';import {adminClient} from '@/lib/supabase';import {nicknameInput} from '@/lib/nickname-validation';
+export async function POST(req:Request){return handle(async()=>{sameOrigin(req);const user=await requireUser();const input=nicknameInput.parse(await body(req));await rateLimit('nickname-check:'+user.id,100);const {data,error}=await adminClient().rpc('nickname_available',{p_name:input.nickname});if(error)throw new Error('NICKNAME_CHECK');return json({available:data===true,nickname:input.nickname});});}

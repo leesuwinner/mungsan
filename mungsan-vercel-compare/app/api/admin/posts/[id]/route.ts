@@ -1,0 +1,3 @@
+import {requiredText} from '@/lib/input-text';
+import {handle,json,body,sameOrigin,requireAdmin} from '@/lib/http';import {adminClient} from '@/lib/supabase';import {uuid} from '@/lib/validation';import {z} from 'zod';
+export async function PATCH(req:Request,{params}:{params:Promise<{id:string}>}){return handle(async()=>{sameOrigin(req);const user=await requireAdmin();const {id}=await params;uuid.parse(id);const input=z.object({reason:requiredText(5,1000)}).strict().parse(await body(req));const {error}=await adminClient().rpc('moderate_post',{p_id:id,p_actor:user.id,p_reason:input.reason});if(error)throw new Error('MODERATE');return json({ok:true});});}
